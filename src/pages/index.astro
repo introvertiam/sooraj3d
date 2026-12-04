@@ -1,16 +1,350 @@
 ---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const guides = (await getCollection('guides')).sort((a, b) => a.data.order - b.data.order);
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout
+  title="Sooraj 3D — AI Tools, 3D Workflows & Step-by-Step Website Guides"
+  description="I make videos about AI tools, 3D, and building websites & projects from scratch. Follow step-by-step AstroJS and Cloudflare guides or copy direct prompts from the Style Library."
+  canonicalPath="/"
+>
+  <section class="wrap hero">
+    <div class="disc">
+      <svg viewBox="0 0 400 400" aria-hidden="true">
+        <path
+          d="M 62 300 A 170 170 0 0 1 70 92"
+          fill="none"
+          stroke="#f0a05c"
+          stroke-width="7"
+          stroke-linecap="round"
+        />
+        <path
+          d="M 40 250 A 190 190 0 0 1 44 170"
+          fill="none"
+          stroke="#f0a05c"
+          stroke-width="4"
+          stroke-linecap="round"
+          opacity="0.55"
+        />
+        <path
+          d="M 330 320 A 172 172 0 0 1 300 352"
+          fill="none"
+          stroke="#9fd0c7"
+          stroke-width="7"
+          stroke-linecap="round"
+        />
+      </svg>
+      <img
+        src="/sooraj.jpg"
+        alt="Sooraj 3D avatar"
+        width="336"
+        height="336"
+        fetchpriority="high"
+      />
+    </div>
+
+    <div>
+      <h1>
+        Hey, I'm <span class="u"
+          >Sooraj<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true">
+            <path
+              d="M4 12 C 50 5, 120 4, 196 9"
+              fill="none"
+              stroke="#c8523b"
+              stroke-width="4"
+              stroke-linecap="round"
+            />
+            <path
+              d="M30 17 C 80 12, 130 12, 170 14"
+              fill="none"
+              stroke="#c8523b"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              opacity="0.6"
+            />
+          </svg></span
+        >
+      </h1>
+      <p class="intro">
+        I make videos about <a href="#skills">AI tools</a>, 3D, and building websites &amp;
+        projects from scratch.
+      </p>
+      <div class="row">
+        <a class="pill pine" href="#skills">Read the Step-by-Step Guides</a>
+        <a class="pill ghost" href="#library">Style Library</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="feature">
+      <svg class="arrow" viewBox="0 0 70 90" aria-hidden="true">
+        <path
+          d="M40 4 C 62 18, 58 40, 38 40 C 22 40, 24 22, 40 26 C 58 32, 56 62, 26 82"
+          fill="none"
+          stroke="#f0a05c"
+          stroke-width="3"
+          stroke-linecap="round"
+        />
+        <path
+          d="M26 82 L 30 68 M26 82 L 40 78"
+          fill="none"
+          stroke="#f0a05c"
+          stroke-width="3"
+          stroke-linecap="round"
+        />
+      </svg>
+
+      <div>
+        <p class="kicker">New · Free</p>
+        <h2>The Style Library</h2>
+        <p>
+          <strong>Direct prompts you can copy.</strong> Each style comes with a ready-to-use prompt
+          you can paste straight into Antigravity IDE or Claude.
+        </p>
+        <p>
+          Browse upcoming styles in the library below, or follow my 2-part guide series to build and
+          launch your own portfolio website.
+        </p>
+        <a class="pill" href="#library">Go to Style Library</a>
+      </div>
+
+      <a class="shot" href="#library">
+        <div class="shot-preview">
+          <span>Style Library</span>
+          <b>Direct Prompts &amp; Visual Presets</b>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section class="wrap skills" id="skills">
+    <div class="skills-head">
+      <div>
+        <p class="kicker">Learn &amp; Read · Full Tutorials</p>
+        <h2>Step-by-Step Guides</h2>
+        <p class="skills-lede">
+          Every workflow has its own full article page with prerequisites, steps, copyable prompts,
+          and checklists.
+        </p>
+      </div>
+    </div>
+
+    <div class="skills-grid">
+      {
+        guides.map((guide) => {
+          const href = `/guides/${guide.id}`;
+          return (
+            <article class="skill-card">
+              <div class={['skill-shot', guide.data.coverClass].filter(Boolean).join(' ')}>
+                {guide.data.badge && <span class="skill-badge">{guide.data.badge}</span>}
+                <div class="skill-art">
+                  <small>{guide.data.coverEyebrow}</small>
+                  <strong>{guide.data.coverTitle}</strong>
+                </div>
+              </div>
+
+              <div class="skill-body">
+                <p class="skill-tags">
+                  {guide.data.tags.map((tag) => (
+                    <span>{tag}</span>
+                  ))}
+                </p>
+                <h3>
+                  <a href={href}>{guide.data.cardTitle ?? guide.data.title}</a>
+                </h3>
+                <p>{guide.data.cardDescription ?? guide.data.description}</p>
+
+                <ol class="skill-steps-mini">
+                  {guide.data.stepsSummary.map((summary, idx) => (
+                    <li>
+                      <b>0{idx + 1}</b>
+                      <span>{summary}</span>
+                    </li>
+                  ))}
+                </ol>
+
+                <div class="skill-actions">
+                  <a class="pill pine" href={href}>
+                    Read full guide →
+                  </a>
+                  {guide.data.downloadFile && (
+                    <a
+                      class="skill-dl-link"
+                      href={guide.data.downloadFile}
+                      data-gate-download={guide.data.downloadFile}
+                      download
+                    >
+                      {guide.data.downloadLabel ?? 'Download pack (.zip)'}
+                    </a>
+                  )}
+                </div>
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+  </section>
+
+  <section class="wrap lib" id="library">
+    <div class="lib-head">
+      <div>
+        <h2>Styles</h2>
+        <p>Pick a style and copy its direct prompt — no extra steps.</p>
+      </div>
+      <div class="filters" id="filters" role="group" aria-label="Filter styles by family"></div>
+    </div>
+
+    <div class="grid" id="grid">
+      <div class="empty-lib">
+        <div>
+          <p class="kicker">Style Library</p>
+          <h3>Your styles will appear here</h3>
+          <p>
+            Ready for your own motion &amp; web prompts. Add entries to STYLES when you publish
+            them, or read the full build &amp; deploy guides above.
+          </p>
+        </div>
+        <a class="pill pine" href="#skills">Read Step-by-Step Guides</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap more" id="more">
+    <h2>More from me</h2>
+    <div class="trio">
+      <article class="mini">
+        <div class="ico ico-mail" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <rect
+              x="3"
+              y="5"
+              width="18"
+              height="14"
+              rx="3"
+              stroke="currentColor"
+              stroke-width="2"></rect>
+            <path d="M4 7l8 6 8-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            ></path>
+          </svg>
+        </div>
+        <h3>Sooraj's AI Brief</h3>
+        <p>
+          A weekly email with new website guides, 3D workflows, and the AI tools worth your time.
+        </p>
+        <a href="#gate" id="open-brief">Subscribe free →</a>
+      </article>
+
+      <article class="mini">
+        <div class="ico ico-yt" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <rect
+              x="2.5"
+              y="5"
+              width="19"
+              height="14"
+              rx="4"
+              stroke="currentColor"
+              stroke-width="2"></rect>
+            <path d="M10 9.5l5.5 2.5-5.5 2.5v-5z" fill="currentColor"></path>
+          </svg>
+        </div>
+        <h3>Sooraj 3D on YouTube</h3>
+        <p>
+          Watch the 2-part portfolio build &amp; deploy journey plus weekly tutorials from zero to
+          launch.
+        </p>
+        <a href="https://www.youtube.com/@sooraj3d" target="_blank" rel="noopener noreferrer">
+          Watch on YouTube →
+        </a>
+      </article>
+    </div>
+  </section>
+
+  <dialog id="sheet" aria-labelledby="sh-title">
+    <div class="sv">
+      <video id="sh-video" controls playsinline></video>
+      <button class="close" id="sh-close" type="button" aria-label="Close style preview">×</button>
+    </div>
+    <div class="sb">
+      <div>
+        <div class="meta" id="sh-meta"></div>
+        <h4 id="sh-title"></h4>
+        <p class="look" id="sh-look"></p>
+      </div>
+      <div class="how" id="sh-how"></div>
+      <div class="prompt-preview">
+        <pre id="sh-prompt"></pre>
+      </div>
+      <div class="fallback" id="sh-fallback" hidden>
+        <textarea id="sh-textarea" readonly aria-label="Prompt text for manual copy"></textarea>
+      </div>
+      <div class="foot">
+        <button class="pill" id="sh-copy" type="button">Copy prompt</button>
+        <span class="status" id="sh-status" aria-live="polite"></span>
+        <div class="nav2">
+          <button class="pill ghost sm" id="sh-prev" type="button">← Prev</button>
+          <button class="pill ghost sm" id="sh-next" type="button">Next →</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="gate" aria-labelledby="gate-title">
+    <div class="gate">
+      <button class="x" id="gate-close" type="button" aria-label="Close newsletter and pack dialog">
+        ×
+      </button>
+      <p class="kicker">Sooraj's AI Brief</p>
+      <h3 id="gate-title">Get the weekly AI Brief</h3>
+      <p>
+        Enter your email to get new website guides, 3D workflows, and starter pack updates delivered
+        to your inbox.
+      </p>
+      <form id="gate-form" novalidate>
+        <label class="field" for="gate-email">
+          Email address
+          <input
+            id="gate-email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            maxlength="254"
+            spellcheck="false"
+            placeholder="you@example.com…"
+            required
+          />
+        </label>
+        <p class="err" id="gate-err" aria-live="polite"></p>
+        <button class="pill" id="gate-submit" type="submit">Subscribe &amp; Continue</button>
+      </form>
+      <p class="fine">
+        Zero spam. Unsubscribe anytime. See <a href="/privacy-policy">Privacy Policy</a>.
+      </p>
+    </div>
+  </dialog>
+
+  <style>
+    .ico-mail {
+      background: #fbe7da;
+      color: #c8523b;
+    }
+    .ico-yt {
+      background: #e2f0eb;
+      color: #145c4b;
+    }
+    :global(html[data-theme="dark"]) .ico-mail {
+      background: rgba(232, 122, 100, 0.18);
+      color: #e87a64;
+    }
+    :global(html[data-theme="dark"]) .ico-yt {
+      background: rgba(159, 208, 199, 0.16);
+      color: #9fd0c7;
+    }
+  </style>
+
+  <script type="module" src="/scripts/library.js"></script>
+</BaseLayout>

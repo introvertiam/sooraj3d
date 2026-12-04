@@ -1,0 +1,139 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { enhanceGuideHtml } from '../../lib/guideHtml';
+
+export async function getStaticPaths() {
+  const guides = (await getCollection('guides')).sort((a, b) => a.data.order - b.data.order);
+  return guides.map((guide) => ({
+    params: { slug: guide.id },
+    props: { guide },
+  }));
+}
+
+const { guide } = Astro.props;
+const rawHtml = guide.rendered?.html ?? '';
+const { html, tocItems } = enhanceGuideHtml(rawHtml);
+
+const faqJsonLd =
+  guide.data.faqSchema && guide.data.faqSchema.length > 0
+    ? JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: guide.data.faqSchema.map((item) => ({
+          '@type': 'Question',
+          name: item.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: item.answer,
+          },
+        })),
+      })
+        .replace(/</g, '\\u003c')
+        .replace(/>/g, '\\u003e')
+        .replace(/&/g, '\\u0026')
+    : null;
+---
+
+<BaseLayout
+  title={`${guide.data.title} — Sooraj 3D`}
+  description={guide.data.description}
+  canonicalPath={`/guides/${guide.id}`}
+  ogType="article"
+>
+  {faqJsonLd && <script slot="head" type="application/ld+json" set:html={faqJsonLd} />}
+
+  <section class="wrap article-hero">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="/#skills">Guides</a>
+      <span aria-hidden="true">/</span>
+      <span>{guide.data.cardTitle ?? guide.data.title}</span>
+    </nav>
+
+    <h1>{guide.data.title}</h1>
+    <p class="article-lede">{guide.data.description}</p>
+
+    <div class="article-meta-bar">
+      <span class="badge">{guide.data.metaBadge}</span>
+      <span>{guide.data.readTime}</span>
+      <span>By Sooraj 3D</span>
+    </div>
+  </section>
+
+  <div class="wrap article-layout">
+    <aside class="toc" aria-label="On this page">
+      <p class="toc-title">On This Page</p>
+      <ol>
+        {
+          tocItems.map((item, idx) => (
+            <li>
+              <a href={`#${item.id}`} class={idx === 0 ? 'active' : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+
+      <div class="toc-cta">
+        {
+          guide.data.nextGuide && (
+            <a class="pill pine sm" href={guide.data.nextGuide.href}>
+              {guide.data.nextGuide.label} →
+            </a>
+          )
+        }
+        {
+          guide.data.downloadFile && (
+            <a class="pill ghost sm" href={guide.data.downloadFile} download>
+              {guide.data.downloadLabel ?? 'Download pack (.zip)'}
+            </a>
+          )
+        }
+        {
+          !guide.data.nextGuide && guide.data.prevGuide && (
+            <a class="pill ghost sm" href={guide.data.prevGuide.href}>
+              ← {guide.data.prevGuide.label}
+            </a>
+          )
+        }
+      </div>
+    </aside>
+
+    <article class="prose">
+      <Fragment set:html={html} />
+
+      {
+        (guide.data.prevGuide || guide.data.nextGuide) && (
+          <nav class="part-nav" aria-label="Guide navigation">
+            {guide.data.prevGuide ? (
+              <a class="part-link" href={guide.data.prevGuide.href}>
+                <small>Previous</small>
+                <strong>← {guide.data.prevGuide.label}</strong>
+              </a>
+            ) : (
+              <a class="part-link" href="/#skills">
+                <small>All Guides</small>
+                <strong>← Back to Guides</strong>
+              </a>
+            )}
+
+            {guide.data.nextGuide ? (
+              <a class="part-link" href={guide.data.nextGuide.href}>
+                <small>Next</small>
+                <strong>{guide.data.nextGuide.label} →</strong>
+              </a>
+            ) : (
+              <a class="part-link" href="/">
+                <small>Home</small>
+                <strong>Back to Sooraj 3D →</strong>
+              </a>
+            )}
+          </nav>
+        )
+      }
+    </article>
+  </div>
+</BaseLayout>

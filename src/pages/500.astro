@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Error 500 — Something Went Wrong | Sooraj 3D"
+  description="An unexpected server or build error occurred on sooraj3d.com."
+  canonicalPath="/500"
+>
+  <div class="wrap page-shell">
+    <section class="step-card">
+      <div class="step-head">
+        <span class="step-num">ERROR 500</span>
+        <h1>Error 500 — Something went wrong</h1>
+      </div>
+      <p>
+        Something unexpected interrupted this request. Please return to the homepage or contact us
+        if the issue persists.
+      </p>
+      <div class="cta-row">
+        <a class="pill pine" href="/">Back to Home</a>
+        <a class="pill ghost" href="/contact">Contact Sooraj 3D</a>
+      </div>
+    </section>
+  </div>
+
+  <style>
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+  </style>
+</BaseLayout>

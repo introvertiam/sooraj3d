@@ -1,0 +1,164 @@
+---
+import '../styles/site.css';
+import '../styles/theme.css';
+import '../styles/responsive.css';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  ogType?: 'website' | 'article';
+  currentPath?: string;
+  gaMeasurementId?: string;
+}
+
+const {
+  title,
+  description,
+  canonicalPath = Astro.url.pathname,
+  ogType = 'website',
+  currentPath = Astro.url.pathname,
+  gaMeasurementId = '',
+} = Astro.props;
+
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') ?? 'https://sooraj3d.com';
+const normalizedPath = canonicalPath === '/' ? '/' : canonicalPath.replace(/\/$/, '');
+const canonicalUrl = `${siteOrigin}${normalizedPath}`;
+const isGuidesActive = currentPath.startsWith('/guides');
+const validGaId = /^G-[A-Z0-9]{4,20}$/.test(gaMeasurementId) ? gaMeasurementId : '';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f4ef" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="sitemap" href="/sitemap.xml" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content="Sooraj 3D" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap"
+    />
+
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T334PD5D"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
+
+    {
+      validGaId && (
+        <>
+          <script async src={`https://www.googletagmanager.com/gtag/js?id=${validGaId}`} />
+          <script
+            is:inline
+            set:html={`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', '${validGaId}');`}
+          />
+        </>
+      )
+    }
+
+    <script is:inline src="/scripts/theme.js"></script>
+    <slot name="head" />
+  </head>
+  <body>
+    <header class="wrap nav">
+      <a class="brand" href="/">
+        Sooraj 3D
+        <svg viewBox="0 0 120 14" preserveAspectRatio="none" aria-hidden="true">
+          <path
+            d="M3 9 C 30 2, 70 2, 117 6"
+            fill="none"
+            stroke="#6b9e8a"
+            stroke-width="3"
+            stroke-linecap="round"
+          />
+        </svg>
+      </a>
+
+      <nav class="links" aria-label="Primary">
+        <a href="/#library">Style Library</a>
+        <a href="/#skills" aria-current={isGuidesActive ? 'page' : undefined}>Guides</a>
+        <a href="/#more">Newsletter</a>
+        <a href="https://www.youtube.com/@sooraj3d" target="_blank" rel="noopener noreferrer">
+          YouTube
+        </a>
+        <button
+          class="pill ghost sm theme-toggle"
+          id="theme-toggle"
+          type="button"
+          aria-pressed="false"
+          aria-label="Switch to dark mode"
+        >
+          <svg class="ico-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <svg class="ico-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2" />
+            <path
+              d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+          </svg>
+          <span id="theme-toggle-label">Dark</span>
+        </button>
+        <a class="pill" href="/#more">Get the AI Brief</a>
+      </nav>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="wrap">
+      <span>© Sooraj 3D · sooraj3d.com</span>
+      <div class="foot-links">
+        <a href="/about" aria-current={normalizedPath === '/about' ? 'page' : undefined}>
+          About
+        </a>
+        <a href="/contact" aria-current={normalizedPath === '/contact' ? 'page' : undefined}>
+          Contact
+        </a>
+        <a
+          href="/privacy-policy"
+          aria-current={normalizedPath === '/privacy-policy' ? 'page' : undefined}
+        >
+          Privacy Policy
+        </a>
+        <a href="/terms" aria-current={normalizedPath === '/terms' ? 'page' : undefined}>
+          Terms
+        </a>
+      </div>
+    </footer>
+
+    <script type="module" src="/scripts/site.js"></script>
+  </body>
+</html>

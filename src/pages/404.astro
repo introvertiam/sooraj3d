@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Error 404 — Page Not Found | Sooraj 3D"
+  description="The page you are looking for could not be found on sooraj3d.com."
+  canonicalPath="/404"
+>
+  <div class="wrap page-shell">
+    <section class="step-card">
+      <div class="step-head">
+        <span class="step-num">ERROR 404</span>
+        <h1>Error 404 — Page not found</h1>
+      </div>
+      <p>
+        The page you requested may have been moved, renamed, or never existed. Use the links below
+        to jump back to the homepage or start the Part 1 build guide.
+      </p>
+      <div class="cta-row">
+        <a class="pill pine" href="/">Back to Home</a>
+        <a class="pill ghost" href="/guides/build-website-part-1">Read Part 1 Guide →</a>
+      </div>
+    </section>
+  </div>
+
+  <style>
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+  </style>
+</BaseLayout>

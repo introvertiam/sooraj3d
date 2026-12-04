@@ -1,0 +1,238 @@
+/* Responsive enhancements across phones (320px+), tablets (768px+), and desktops */
+
+html,
+body {
+  overflow-x: clip;
+}
+
+img,
+svg,
+video {
+  max-width: 100%;
+}
+
+a,
+button,
+.pill,
+.chip,
+.copy-btn {
+  touch-action: manipulation;
+}
+
+.step-card,
+.prose,
+.mini,
+.card,
+.skill-card,
+.feature,
+.part-link,
+.article-hero,
+.article-layout {
+  min-width: 0;
+}
+
+/* Prevent long URLs or inline code tokens from overflowing narrow viewports */
+.article-lede,
+.step-card p,
+.step-card li,
+.step-card a,
+.step-card code,
+.callout {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+}
+
+dialog {
+  overscroll-behavior: contain;
+}
+
+footer {
+  padding-bottom: max(46px, calc(28px + env(safe-area-inset-bottom, 0px)));
+}
+
+/* Medium tablets & small laptops */
+@media (max-width: 1040px) {
+  .links {
+    gap: 16px;
+  }
+  .hero {
+    gap: clamp(28px, 4vw, 56px);
+  }
+  .feature {
+    gap: clamp(24px, 3.5vw, 44px);
+    padding: 36px 32px;
+  }
+}
+
+/* Tablet layout */
+@media (max-width: 920px) {
+  .toc ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 12px;
+  }
+}
+
+/* Mobile & small tablet breakpoint */
+@media (max-width: 860px) {
+  .hero {
+    padding-block: 16px 48px;
+  }
+  .hero .intro {
+    max-width: 100%;
+  }
+  .lib {
+    padding-block: 64px 16px;
+  }
+  .more {
+    padding-block: 60px 20px;
+  }
+  .part-link strong {
+    font-size: clamp(18px, 3vw, 21px);
+  }
+}
+
+/* Compact phones (<= 600px) */
+@media (max-width: 600px) {
+  body {
+    font-size: 16px;
+  }
+  .wrap {
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  .nav {
+    padding-block: 18px;
+    gap: 10px;
+  }
+  .brand {
+    font-size: clamp(21px, 5.6vw, 25px);
+  }
+  .hero h1 {
+    font-size: clamp(36px, 9.5vw, 48px);
+    margin-bottom: 16px;
+  }
+  .hero .intro {
+    font-size: clamp(18px, 4.8vw, 22px);
+    margin-bottom: 22px;
+  }
+  .hero .row {
+    width: 100%;
+  }
+  .hero .row .pill {
+    flex: 1 1 200px;
+    justify-content: center;
+  }
+  .feature {
+    padding: 24px 18px;
+    border-radius: 20px;
+  }
+  .skill-card {
+    padding: 12px;
+    border-radius: 18px;
+  }
+  .skill-body {
+    padding: 16px 8px 8px;
+  }
+  .skill-actions .pill {
+    width: 100%;
+    justify-content: center;
+  }
+  .empty-lib {
+    padding: 26px 20px;
+  }
+  .mini {
+    padding: 22px 20px;
+  }
+  .toc {
+    padding: 16px;
+    border-radius: 18px;
+  }
+  .toc ol {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .article-hero {
+    padding-block: 24px 22px;
+  }
+  .code-bar {
+    flex-wrap: wrap;
+    padding: 8px 12px;
+  }
+  .code-box pre {
+    padding: 14px;
+    font-size: 13px;
+  }
+  .gate {
+    padding: 26px 20px 22px;
+  }
+  .foot {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .foot .pill {
+    justify-content: center;
+  }
+  .foot .nav2 {
+    justify-content: space-between;
+  }
+}
+
+/* Extra-small phones (320px - 430px) */
+@media (max-width: 430px) {
+  .theme-toggle #theme-toggle-label {
+    display: none;
+  }
+  .theme-toggle {
+    padding: 8px 10px;
+    min-width: 38px;
+    min-height: 38px;
+    justify-content: center;
+  }
+  .links {
+    gap: 8px;
+  }
+  .links .pill:not(.theme-toggle) {
+    padding: 8px 13px;
+    font-size: 13px;
+  }
+  .disc {
+    width: min(240px, 76%);
+  }
+}
+
+/* Ultra-narrow screens (< 340px) */
+@media (max-width: 340px) {
+  .nav {
+    flex-wrap: wrap;
+  }
+}
+
+/* Comfortable touch hit targets on touchscreens */
+@media (pointer: coarse) {
+  .pill,
+  .chip,
+  .copy-btn {
+    min-height: 42px;
+  }
+  .toc a {
+    padding: 10px 12px;
+  }
+  .foot-links a {
+    padding-block: 6px;
+  }
+}
+
+/* Short landscape phone viewports */
+@media (max-height: 540px) and (orientation: landscape) {
+  .hero {
+    padding-block: 12px 32px;
+    gap: 24px;
+  }
+  .disc {
+    width: min(200px, 50vw);
+  }
+}

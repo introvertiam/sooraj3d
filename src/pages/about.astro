@@ -1,0 +1,75 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="About Sooraj 3D — Building Websites, 3D & AI Workflows"
+  description="Building websites, 3D visuals, and practical AI workflows in public — documented cleanly step by step so anyone can follow along."
+  canonicalPath="/about"
+>
+  <section class="wrap article-hero">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span aria-hidden="true">/</span>
+      <span>About</span>
+    </nav>
+    <h1>About Sooraj 3D</h1>
+    <p class="article-lede">
+      Building websites, 3D visuals, and practical AI workflows in public — documented cleanly step
+      by step so anyone can follow along.
+    </p>
+  </section>
+
+  <div class="wrap page-shell">
+    <section class="step-card">
+      <div class="step-head">
+        <span class="step-num">MISSION</span>
+        <h2>Why sooraj3d.com Exists</h2>
+      </div>
+      <p>
+        Watching a fast-paced tutorial video is great for seeing what is possible, but building a
+        real project from scratch requires exact commands, copyable prompts, and checklists you can
+        reference at your own pace.
+      </p>
+      <p>
+        <strong>sooraj3d.com</strong> pairs every YouTube walkthrough with a clean written guide—from
+        scaffolding a static multi-page AstroJS website and setting up On-Page SEO to deploying free
+        on Cloudflare Pages and connecting a custom <code>.com</code> domain.
+      </p>
+      <div class="cta-row">
+        <a class="pill pine" href="/guides/build-website-part-1">Read Part 1 Guide →</a>
+        <a class="pill ghost" href="/contact">Get in Touch</a>
+      </div>
+    </section>
+
+    <section class="step-card">
+      <div class="step-head">
+        <span class="step-num">WORKFLOW</span>
+        <h2>What You Will Find Here</h2>
+      </div>
+      <ul>
+        <li>
+          <strong>Step-by-Step Build &amp; Deploy Guides:</strong> Full written tutorials with
+          prerequisites, warnings, and verified checklists.
+        </li>
+        <li>
+          <strong>Copyable Prompts &amp; Checklists:</strong> Tested prompts designed for
+          Antigravity IDE, Claude Code, and Gemini CLI.
+        </li>
+        <li>
+          <strong>Style Library &amp; Presets:</strong> Curated visual and motion prompts you can
+          copy without extra sign-up friction.
+        </li>
+      </ul>
+    </section>
+  </div>
+
+  <style>
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+  </style>
+</BaseLayout>
