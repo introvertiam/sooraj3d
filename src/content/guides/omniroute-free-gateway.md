@@ -21,8 +21,8 @@ prevGuide:
   href: "/guides/cloudflare-domain-part-2"
   label: "Deploy Free on Cloudflare & Connect Domain"
 nextGuide:
-  href: "/guides/sooraj3d-prompt-deck-kit"
-  label: "Prompt Templates & Pre-Launch Checklists"
+  href: "/guides/premium-prompts-for-website"
+  label: "Premium Prompts for Website"
 ---
 
 ## STEP 01 — Install Node.js LTS, Claude Code CLI & OmniRoute

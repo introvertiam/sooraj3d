@@ -33,8 +33,8 @@ readTime: "5 min read"
 downloadFile: "/downloads/my-starter-pack.zip"
 downloadLabel: "Download pack (.zip)"
 prevGuide:
-  href: "/guides/sooraj3d-prompt-deck-kit"
-  label: "Prompt Templates & Pre-Launch Checklists"
+  href: "/guides/premium-prompts-for-website"
+  label: "Premium Prompts for Website"
 ---
 
 ## STEP 01 — First Step Title
@@ -52,6 +52,36 @@ This automatically updates:
 - The `/guides/my-new-guide` article route and sticky Table of Contents
 - `/sitemap.xml`
 
-## 3. Commit & Push to GitHub
+## 3. Build, Deploy Live & Push to GitHub
 
-Commit your changes and push (or sync) to GitHub. When connected to Cloudflare Pages (`Build command: npm run build`, `Output directory: dist`), your new guide deploys automatically to `https://sooraj3d.com`.
+Understand what each command in `package.json` does before running it:
+
+- **`npm run build`** (`astro build`): Builds your static site locally into `dist/` to check for errors. **It does not upload anything online.**
+- **`npm run deploy`** (`astro build && wrangler deploy`): Runs `astro build` automatically **and** uploads `dist/` directly to Cloudflare using `wrangler.jsonc`, making your site live right away (you do not need to run `npm run build` separately before it).
+- **`git push origin main`**: Backs up your source code to GitHub—and if your Cloudflare project has Git auto-deploy connected (`Build command: npm run build`, `Output directory: dist`), pushing to `main` also triggers an automatic live deploy.
+
+### Recommended Commands
+
+1. **Deploy live right away from your terminal:**
+
+```bash
+npm run deploy
+```
+
+*(Optional: preview the built `dist/` site locally first with `npm run preview`.)*
+
+2. **Save and push all changes to GitHub step by step** *(so your code is backed up and future Git auto-deploys never overwrite your live site with older code)*:
+
+```bash
+# Step 1: Check all changed/new/deleted files (make sure no private files like .env are listed)
+git status
+
+# Step 2: Stage ALL changes (modified, new, and deleted files)
+git add -A
+
+# Step 3: Commit staged changes with a clear message
+git commit -m "Update website guides, SEO, security, and deploy config"
+
+# Step 4: Push to GitHub main branch
+git push origin main
+```

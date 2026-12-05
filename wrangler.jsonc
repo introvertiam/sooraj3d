@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sooraj3d",
+  "compatibility_date": "2026-12-04",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    {
+      "pattern": "sooraj3d.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.sooraj3d.com",
+      "custom_domain": true
+    }
+  ]
+}
