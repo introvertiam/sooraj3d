@@ -2,7 +2,7 @@
 order: 4
 title: "Premium Prompts for Website — Build, Mobile, SEO & Security Kit"
 cardTitle: "Premium Prompts for Website"
-description: "Universal, interview-first AI prompts for any kind of website (portfolio, SaaS, blog, store, or agency): custom architecture builder, mobile & dark-mode fixes, content & downloads safety, SEO & anti-duplicate indexing, security/anti-hacking audit, and verification commands."
+description: "Universal, interview-first AI prompts for any website: custom builder, mobile & dark-mode fixes, content safety, SEO, security audit, and commands."
 cardDescription: "Universal interview-first prompts for any website: custom builder, mobile + dark mode, content safety, SEO, anti-hacking audit, and commands."
 badge: "Updated"
 metaBadge: "PREMIUM PROMPT KIT"

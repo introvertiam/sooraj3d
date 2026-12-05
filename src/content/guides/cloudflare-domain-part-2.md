@@ -2,7 +2,7 @@
 order: 2
 title: "Deploy Free & Connect Your .com Domain (Part 2: Launch & Indexing)"
 cardTitle: "Cloudflare & Domain (Part 2)"
-description: "Everything needed to push your AstroJS portfolio live for $0 hosting on Cloudflare Pages, register and wire your .com domain, fix duplicate .pages.dev indexing, and submit to Google & Bing."
+description: "Deploy your AstroJS site free on Cloudflare, connect a custom .com domain, block duplicate preview indexing, and submit sitemaps to Google & Bing."
 cardDescription: "Deploy free on Cloudflare Pages, connect your .com + www domain, prevent duplicate .pages.dev indexing, and submit sitemaps."
 badge: "Part 2 · Launch"
 metaBadge: "PART 02 OF 02"

@@ -2,7 +2,7 @@
 order: 1
 title: "Build Your Website with AI (Part 1: Build, SEO & Pages)"
 cardTitle: "Build Website with AI (Part 1)"
-description: "Everything in Part 1 from zero to a complete, mobile-responsive multi-page AstroJS portfolio website: tools setup, Vercel design.md, skills & Astro MCP, logo & favicon, required legal/error pages, On-Page SEO, JSON-LD FAQ, and Google Analytics."
+description: "Build a fast, mobile-responsive AstroJS portfolio website from zero—tools setup, design.md, skills, Astro MCP, legal pages, On-Page SEO, and GA4."
 cardDescription: "From an empty folder to a complete, mobile-responsive AstroJS portfolio with design.md, skills, SEO, FAQ schema, and GA4."
 badge: "Part 1 · New"
 metaBadge: "PART 01 OF 02"

@@ -3,13 +3,45 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const guides = (await getCollection('guides')).sort((a, b) => a.data.order - b.data.order);
+
+const homeJsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': 'https://sooraj3d.com/#person',
+      name: 'Sooraj 3D',
+      url: 'https://sooraj3d.com',
+      image: 'https://sooraj3d.com/sooraj.jpg',
+      sameAs: ['https://www.youtube.com/@sooraj3d'],
+      jobTitle: '3D Artist & Web Builder',
+      description:
+        'Creator sharing AI tools, 3D workflows, and step-by-step AstroJS and Cloudflare website guides.',
+    },
+    {
+      '@type': 'WebSite',
+      '@id': 'https://sooraj3d.com/#website',
+      url: 'https://sooraj3d.com',
+      name: 'Sooraj 3D',
+      description:
+        'Step-by-step AstroJS and Cloudflare website guides, AI workflows, 3D tutorials, and copyable prompts from Sooraj 3D.',
+      publisher: {
+        '@id': 'https://sooraj3d.com/#person',
+      },
+    },
+  ],
+})
+  .replace(/</g, '\\u003c')
+  .replace(/>/g, '\\u003e')
+  .replace(/&/g, '\\u0026');
 ---
 
 <BaseLayout
   title="Sooraj 3D — AI Tools, 3D Workflows & Step-by-Step Website Guides"
-  description="I make videos about AI tools, 3D, and building websites & projects from scratch. Follow step-by-step AstroJS and Cloudflare guides or copy direct prompts from the Style Library."
+  description="Step-by-step AstroJS and Cloudflare website guides, AI workflows, 3D tutorials, and copyable prompts from Sooraj 3D."
   canonicalPath="/"
 >
+  <script slot="head" type="application/ld+json" set:html={homeJsonLd} />
   <section class="wrap hero">
     <div class="disc">
       <svg viewBox="0 0 400 400" aria-hidden="true">
