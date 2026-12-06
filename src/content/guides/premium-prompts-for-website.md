@@ -22,8 +22,8 @@ prevGuide:
   href: "/guides/omniroute-free-gateway"
   label: "OmniRoute Free AI Gateway"
 nextGuide:
-  href: "/"
-  label: "Back to Sooraj 3D Home"
+  href: "/guides/3d-stickman-animation-antigravity"
+  label: "3D Stickman Shorts with Antigravity"
 faqSchema:
   - question: "Do these prompts force a specific framework or folder structure?"
     answer: "No. Every prompt is stack-agnostic and interview-first. The AI asks about your website type, preferred tech stack, hosting provider, and features first, then builds an original architecture tailored to your project."
